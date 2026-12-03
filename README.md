@@ -1,49 +1,69 @@
 # eu-ai-act-classification-dossier
 
-[![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
-[![CI](https://github.com/Trysac/sk051-eu-ai-act-classification-dossier/actions/workflows/ci.yml/badge.svg)](https://github.com/Trysac/sk051-eu-ai-act-classification-dossier/actions/workflows/ci.yml)
+Deterministic Java CLI that classifies an AI system under the EU AI Act (role, Annex III area,
+transparency duties) from a `system.yaml` and builds an evidence dossier of obligations and gaps.
+No network, no environment reads, and the analysed code is never executed.
 
-Classify an AI system under the EU AI Act (role, Annex III area, transparency duties) and build an evidence dossier of obligations and gaps. Not legal advice; rules file carries its verification date
-
-## Problem
-
-Describe in two or three sentences the concrete problem this utility solves, who hits it, and what
-they do today without it. Replace this paragraph when the first real feature lands.
+> Not legal advice. Regulation last verified: 2026-12-03 (re-check before each delivery). A report
+> is neither a certification nor a conformity assessment; a human legal review is still needed.
 
 ## Install
 
-Maven coordinates `io.github.trysac:eu-ai-act-classification-dossier`. Until it is published to Maven Central, build
-it from a release tag with `mvn install`, then declare:
+Requires Java 21 and Maven; the library uses only the standard library.
 
-```xml
-<dependency>
-  <groupId>io.github.trysac</groupId>
-  <artifactId>eu-ai-act-classification-dossier</artifactId>
-  <version>0.1.0</version>
-</dependency>
+```sh
+mvn -q package
+alias aidossier='java -cp target/classes io.github.trysac.eu_ai_act_classification_dossier.Main'
 ```
 
-Requires Java 21 or newer. No dependencies outside the standard library.
+The free skill in `skill/eu-ai-act-classification-dossier/` works without building the CLI.
 
 ## Usage
 
-```java
-import io.github.trysac.eu_ai_act_classification_dossier.Text;
-
-// normalize trims surrounding whitespace and lower-cases the text.
-String name = Text.normalize("  Hello World "); // "hello world"
-
-// Blank input is rejected explicitly instead of returning an empty string.
-Text.normalize("   "); // throws BlankInputException ("input is blank")
+```sh
+cat > system.yaml <<'EOF'
+purpose: Customer support chatbot answering billing questions
+role: deployer
+users: customers of a retail shop
+data: order history
+automated_decisions: none
+EOF
+aidossier classify system.yaml --format md
 ```
 
-## Documentation
+Output:
 
-- [Architecture](docs/ARCHITECTURE.md) and [decisions](docs/decisions/)
-- [Testing](docs/TESTING.md) and [security](docs/SECURITY.md)
-- [Project record](docs/PROJECT.md) and [stack](docs/STACK.md)
-- [Changelog](CHANGELOG.md) and [contributing guide](CONTRIBUTING.md)
+```text
+# EU AI Act classification dossier
 
-## License
+> Not legal advice. Keyword checks only; not a conformity assessment; human review needed. Regulation last verified (rules_verified): 2026-12-03.
 
-[MIT](LICENSE) (c) 2026 Miguel Gomez
+- Classification: limited-risk
+- Role: deployer
+- Annex III areas: none
+- Transparency duties: yes
+
+## Obligations
+- OBL-TRANSPARENCY (Art. 50, Transparency notice to users): gap G1
+
+## Evidence
+None.
+
+## Gaps
+- G1 [SK051-R06] Transparency duty (Art. 50) applies but no notice was declared or found.
+
+## Open questions
+None.
+```
+
+Other commands: `aidossier evidence system.yaml --repo .` scans the repository for existing
+artifacts, and `aidossier rules` lists the rules. `--format json|md` and `--today YYYY-MM-DD` are
+supported. See `docs/usage.md` and `docs/rules.md`.
+
+## Exit codes
+
+| Code | Meaning |
+|---|---|
+| 0 | no findings |
+| 1 | findings (gaps) reported |
+| 2 | usage error or invalid input |

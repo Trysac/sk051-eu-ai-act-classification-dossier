@@ -1,0 +1,6 @@
+# Inert sample, never executed: fixture for the classifier tests.
+purpose: Customer support chatbot answering billing questions
+role: deployer
+users: customers of a retail shop
+data: order history
+automated_decisions: none

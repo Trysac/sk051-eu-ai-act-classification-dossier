@@ -1,0 +1,7 @@
+# Inert sample, never executed: chatbot that declares its transparency notice.
+purpose: Customer support chatbot answering billing questions
+role: deployer
+users: customers of a retail shop
+data: order history
+automated_decisions: none
+transparency_notice: yes

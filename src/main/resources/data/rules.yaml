@@ -1,0 +1,18 @@
+# Data only, never executed. Keyword lists are matched as lower-case terms at word boundaries.
+# A trailing star allows any word ending. Regulation text last verified on the date below.
+rules_verified: 2026-12-03
+max_age_days: 180
+prohibited: [social scoring, subliminal*, exploiting vulnerabilities, exploits vulnerabilities, exploit vulnerabilities, untargeted scraping, predictive policing, real-time remote biometric*, emotion recognition in the workplace, emotion recognition in schools]
+annex3_biometrics: [biometric*, facial recognition, face recognition]
+annex3_critical_infrastructure: [critical infrastructure, road traffic, water supply, electricity grid, gas supply]
+annex3_education: [student admission*, school admission*, exam scoring, proctor*, learning outcome*]
+annex3_employment: [cv*, resume*, recruit*, hiring, candidate*, job applicant*, worker monitoring, promotion decision*]
+annex3_essential_services: [credit scoring, creditworthiness, loan eligibility, insurance pricing, public benefit*, emergency call*]
+annex3_law_enforcement: [law enforcement, polygraph, crime analytics, recidivism]
+annex3_migration: [asylum, visa application*, border control, migration]
+annex3_justice_democracy: [judicial, court ruling*, dispute resolution, election*, voting behaviour]
+transparency: [chatbot*, conversational, virtual assistant, deepfake*, synthetic content, generated content, emotion recognition]
+evidence_risk_management: [risk management, risk register, risk assessment]
+evidence_logging: [audit log*, audit_log*, event log*, event_log*, logging of events]
+evidence_oversight: [human review, human oversight, human-in-the-loop, human in the loop]
+evidence_transparency: [interacting with an ai, you are talking to an ai, ai-generated, ai generated, this is an ai]

@@ -9,4 +9,5 @@ adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ### Added
 
+- Add the `aidossier` CLI (classify, evidence, rules) that classifies an AI system under the EU AI Act (rules SK051-R01 to R07, JSON and Markdown output), plus the lite skill, the PRO pack and the usage and rules docs.
 - Initial project structure from the factory utility template.

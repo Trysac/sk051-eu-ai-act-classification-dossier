@@ -1,0 +1,9 @@
+# Inert sample, never executed: Annex III system that declares its evidence.
+purpose: Screen CVs and rank job applicants for open positions
+role: provider
+users: recruiters
+data: resumes and application forms
+automated_decisions: ranking of candidates
+risk_management: yes
+logging: true
+human_oversight: yes

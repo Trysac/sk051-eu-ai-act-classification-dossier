@@ -1,0 +1,5 @@
+# Inert sample, never executed: role is missing.
+purpose: Internal tool that summarises meeting notes
+users: staff
+data: notes
+automated_decisions: none

@@ -1,0 +1,6 @@
+# Inert sample, never executed: minimal-risk system.
+purpose: Spell checker for internal documents
+role: deployer
+users: staff
+data: draft documents
+automated_decisions: none
